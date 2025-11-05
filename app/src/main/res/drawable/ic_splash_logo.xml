@@ -1,0 +1,65 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Terminal Window -->
+    <path
+        android:fillColor="#1E1E1E"
+        android:pathData="M20,25 L88,25 Q92,25 92,29 L92,79 Q92,83 88,83 L20,83 Q16,83 16,79 L16,29 Q16,25 20,25 Z"/>
+
+    <!-- Terminal Header Bar -->
+    <path
+        android:fillColor="#0D0D0D"
+        android:pathData="M20,25 L88,25 Q92,25 92,29 L92,35 L16,35 L16,29 Q16,25 20,25 Z"/>
+
+    <!-- Terminal Dots (window controls) -->
+    <path
+        android:fillColor="#808080"
+        android:pathData="M24,28 A2,2 0 1,1 24,32 A2,2 0 1,1 24,28 Z"/>
+    <path
+        android:fillColor="#808080"
+        android:pathData="M31,28 A2,2 0 1,1 31,32 A2,2 0 1,1 31,28 Z"/>
+    <path
+        android:fillColor="#808080"
+        android:pathData="M38,28 A2,2 0 1,1 38,32 A2,2 0 1,1 38,28 Z"/>
+
+    <!-- Terminal Prompt Symbol (>) -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M26,48 L32,54 L26,60 L28,62 L36,54 L28,46 Z"/>
+
+    <!-- Terminal Cursor/Line -->
+    <path
+        android:fillColor="#808080"
+        android:pathData="M40,50 L62,50 L62,54 L40,54 Z"/>
+
+    <!-- GPS Satellite Icon (top right of terminal) -->
+    <path
+        android:fillColor="#81C784"
+        android:pathData="M70,46 L74,46 L74,50 L70,50 Z M72,42 L72,44 M72,52 L72,54 M66,48 L68,48 M76,48 L78,48"/>
+
+    <!-- GPS Signal Waves -->
+    <path
+        android:fillColor="#81C784"
+        android:pathData="M65,43 Q63,45 63,48 Q63,51 65,53 M79,43 Q81,45 81,48 Q81,51 79,53"
+        android:strokeColor="#81C784"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+
+    <!-- NMEA Data Stream Lines (bottom of terminal) -->
+    <path
+        android:fillColor="#66BB6A"
+        android:pathData="M26,66 L48,66 L48,68 L26,68 Z"/>
+    <path
+        android:fillColor="#66BB6A"
+        android:pathData="M52,66 L70,66 L70,68 L52,68 Z"/>
+    <path
+        android:fillColor="#81C784"
+        android:pathData="M26,72 L56,72 L56,74 L26,74 Z"/>
+    <path
+        android:fillColor="#81C784"
+        android:pathData="M60,72 L76,72 L76,74 L60,74 Z"/>
+
+</vector>
