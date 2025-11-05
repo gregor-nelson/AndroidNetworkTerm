@@ -18,6 +18,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.testapp.ui.screens.*
 import com.example.testapp.ui.theme.NMEATerminalTheme
 import com.example.testapp.viewmodels.ListenerViewModel
+import com.example.testapp.viewmodels.ListenerViewModelFactory
 import com.example.testapp.viewmodels.TransmitterViewModel
 import com.example.testapp.viewmodels.TransmitterViewModelFactory
 
@@ -41,9 +42,12 @@ fun NMEATerminalApp() {
     var selectedScreen by remember { mutableStateOf(Screen.LISTENER) }
 
     // Create ViewModels
-    val listenerViewModel: ListenerViewModel = viewModel()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val listenerViewModel: ListenerViewModel = viewModel(
+        factory = ListenerViewModelFactory(context)
+    )
     val transmitterViewModel: TransmitterViewModel = viewModel(
-        factory = TransmitterViewModelFactory(androidx.compose.ui.platform.LocalContext.current)
+        factory = TransmitterViewModelFactory(context)
     )
 
     Scaffold(

@@ -2,7 +2,8 @@ package com.example.testapp.data.models
 
 enum class Protocol {
     UDP,
-    TCP;
+    TCP,
+    SERIAL;
 
     override fun toString(): String = name
 }

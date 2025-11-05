@@ -115,6 +115,7 @@ class TransmitterViewModel(context: Context) : ViewModel() {
         when (_config.value.protocol) {
             Protocol.UDP -> startUdpTransmitter()
             Protocol.TCP -> startTcpTransmitter()
+            Protocol.SERIAL -> {} // Serial transmission not supported in transmitter
         }
     }
 

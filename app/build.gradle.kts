@@ -65,6 +65,9 @@ dependencies {
     // Location Services
     implementation(libs.play.services.location)
 
+    // USB Serial Communication
+    implementation("com.github.mik3y:usb-serial-for-android:3.7.3")
+
     // Splash Screen API
     implementation("androidx.core:core-splashscreen:1.0.1")
 

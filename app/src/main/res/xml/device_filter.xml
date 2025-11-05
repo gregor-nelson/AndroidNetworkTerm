@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Prolific USB-Serial devices (PL2303) -->
+    <usb-device vendor-id="1659" />
+
+    <!-- FTDI USB-Serial devices -->
+    <usb-device vendor-id="1027" />
+
+    <!-- Silicon Labs CP210x USB-Serial devices -->
+    <usb-device vendor-id="4292" />
+
+    <!-- CH34x USB-Serial devices -->
+    <usb-device vendor-id="6790" />
+
+    <!-- Arduino devices (often use FTDI or CH340) -->
+    <usb-device vendor-id="9025" />
+
+    <!-- CDC ACM devices (generic USB serial) -->
+    <usb-device class="2" />
+</resources>
