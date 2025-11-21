@@ -149,7 +149,11 @@ fun ListenerScreen(viewModel: ListenerViewModel) {
                                 Protocol.TCP -> Icons.Default.Wifi
                                 Protocol.SERIAL -> Icons.Default.Usb
                             },
-                            config.protocol.name,
+                            when (config.protocol) {
+                                Protocol.UDP -> "UDP"
+                                Protocol.TCP -> "TCP"
+                                Protocol.SERIAL -> "Serial"
+                            },
                             if (config.protocol == Protocol.SERIAL) {
                                 serialStats.connectionInfo ?: ""
                             } else {

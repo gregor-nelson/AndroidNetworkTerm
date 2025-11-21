@@ -54,6 +54,9 @@ fun PacketsScreen(viewModel: ListenerViewModel) {
     val tcpCount = remember(packets.size) {
         packets.count { it.protocol == Protocol.TCP }
     }
+    val serialCount = remember(packets.size) {
+        packets.count { it.protocol == Protocol.SERIAL }
+    }
     val firstPacketTime = remember(packets.size) {
         packets.lastOrNull()?.timestamp
     }
@@ -83,6 +86,7 @@ fun PacketsScreen(viewModel: ListenerViewModel) {
             uniqueSources = uniqueSources,
             udpCount = udpCount,
             tcpCount = tcpCount,
+            serialCount = serialCount,
             dataVolume = stats.formattedBytesReceived,
             packetsPerSecond = stats.packetsPerSecond,
             firstPacketTime = firstPacketTime,
@@ -122,6 +126,7 @@ private fun PacketStatisticsCard(
     uniqueSources: Int,
     udpCount: Int,
     tcpCount: Int,
+    serialCount: Int,
     dataVolume: String,
     packetsPerSecond: Float,
     firstPacketTime: java.time.LocalDateTime?,
@@ -170,10 +175,11 @@ private fun PacketStatisticsCard(
 
             Spacer(modifier = Modifier.height(4.dp))
 
-            // 3-Column Packet Counts
-            Row(
+            // 4-Column Packet Counts (with FlowRow for mobile responsiveness)
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 StatisticMetric(
                     icon = Icons.Default.Inbox,
@@ -191,6 +197,12 @@ private fun PacketStatisticsCard(
                     icon = Icons.Default.Cable,
                     value = tcpCount.toString(),
                     label = "TCP",
+                    modifier = Modifier.weight(1f)
+                )
+                StatisticMetric(
+                    icon = Icons.Default.Usb,
+                    value = serialCount.toString(),
+                    label = "Serial",
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -289,20 +301,10 @@ private fun PacketFilterCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 FilterChip(
-                    selected = currentFilter == null,
-                    onClick = { onFilterChange(null) },
-                    label = { Text("All") },
-                    leadingIcon = {
-                        Icon(
-                            Icons.Default.SelectAll,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                    }
-                )
-                FilterChip(
                     selected = currentFilter == Protocol.UDP,
-                    onClick = { onFilterChange(Protocol.UDP) },
+                    onClick = {
+                        onFilterChange(if (currentFilter == Protocol.UDP) null else Protocol.UDP)
+                    },
                     label = { Text("UDP") },
                     leadingIcon = {
                         Icon(
@@ -314,11 +316,27 @@ private fun PacketFilterCard(
                 )
                 FilterChip(
                     selected = currentFilter == Protocol.TCP,
-                    onClick = { onFilterChange(Protocol.TCP) },
+                    onClick = {
+                        onFilterChange(if (currentFilter == Protocol.TCP) null else Protocol.TCP)
+                    },
                     label = { Text("TCP") },
                     leadingIcon = {
                         Icon(
                             Icons.Default.Cable,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                )
+                FilterChip(
+                    selected = currentFilter == Protocol.SERIAL,
+                    onClick = {
+                        onFilterChange(if (currentFilter == Protocol.SERIAL) null else Protocol.SERIAL)
+                    },
+                    label = { Text("Serial") },
+                    leadingIcon = {
+                        Icon(
+                            Icons.Default.Usb,
                             contentDescription = null,
                             modifier = Modifier.size(18.dp)
                         )
@@ -421,10 +439,11 @@ private fun PacketCard(packet: NMEAPacket) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = if (packet.protocol == Protocol.UDP)
-                MaterialTheme.colorScheme.surfaceVariant
-            else
-                MaterialTheme.colorScheme.secondaryContainer
+            containerColor = when (packet.protocol) {
+                Protocol.UDP -> MaterialTheme.colorScheme.surfaceVariant
+                Protocol.TCP -> MaterialTheme.colorScheme.secondaryContainer
+                Protocol.SERIAL -> MaterialTheme.colorScheme.tertiaryContainer
+            }
         )
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
@@ -442,10 +461,23 @@ private fun PacketCard(packet: NMEAPacket) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AssistChip(
                         onClick = {},
-                        label = { Text(packet.protocol.name, style = MaterialTheme.typography.labelSmall) },
+                        label = {
+                            Text(
+                                when (packet.protocol) {
+                                    Protocol.UDP -> "UDP"
+                                    Protocol.TCP -> "TCP"
+                                    Protocol.SERIAL -> "Serial"
+                                },
+                                style = MaterialTheme.typography.labelSmall
+                            )
+                        },
                         leadingIcon = {
                             Icon(
-                                if (packet.protocol == Protocol.UDP) Icons.Default.Wifi else Icons.Default.Cable,
+                                when (packet.protocol) {
+                                    Protocol.UDP -> Icons.Default.Wifi
+                                    Protocol.TCP -> Icons.Default.Cable
+                                    Protocol.SERIAL -> Icons.Default.Usb
+                                },
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )

@@ -228,7 +228,18 @@ fun TransmitterScreen(viewModel: TransmitterViewModel) {
                                     FixQuality.FAIR -> MaterialTheme.colorScheme.secondary
                                     FixQuality.GOOD, FixQuality.EXCELLENT -> MaterialTheme.colorScheme.primary
                                 },
-                                leadingIconContentColor = MaterialTheme.colorScheme.onPrimary
+                                labelColor = when (gpsStatus.fixQuality) {
+                                    FixQuality.NO_FIX -> MaterialTheme.colorScheme.onError
+                                    FixQuality.POOR -> MaterialTheme.colorScheme.onTertiary
+                                    FixQuality.FAIR -> MaterialTheme.colorScheme.onSecondary
+                                    FixQuality.GOOD, FixQuality.EXCELLENT -> MaterialTheme.colorScheme.onPrimary
+                                },
+                                leadingIconContentColor = when (gpsStatus.fixQuality) {
+                                    FixQuality.NO_FIX -> MaterialTheme.colorScheme.onError
+                                    FixQuality.POOR -> MaterialTheme.colorScheme.onTertiary
+                                    FixQuality.FAIR -> MaterialTheme.colorScheme.onSecondary
+                                    FixQuality.GOOD, FixQuality.EXCELLENT -> MaterialTheme.colorScheme.onPrimary
+                                }
                             )
                         )
                     }
